@@ -41,7 +41,7 @@ This plugin is not published to npm yet, so install it directly from GitHub **on
 sudo npm install -g YOUR_GITHUB_USERNAME/homebridge-hoymiles
 ```
 
-The `prepare` script compiles the TypeScript automatically during install. Then restart Homebridge and configure the platform (via Config UI X **Settings**, or in `config.json`).
+The compiled output (`dist/`) is committed, so this installs without a build step. Then restart Homebridge and configure the platform (via Config UI X **Settings**, or in `config.json`).
 
 ### From a local clone (for development)
 
