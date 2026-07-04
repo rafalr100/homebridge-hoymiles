@@ -76,7 +76,7 @@ export class HoymilesAccessory {
     // Battery service → charging indicator + low-battery flag on the tile.
     this.batteryService =
       this.accessory.getService(Service.Battery) ??
-      this.accessory.addService(Service.Battery, `${this.displayName} bateria`);
+      this.accessory.addService(Service.Battery, `${this.displayName} Battery`);
   }
 
   private setupEve(): void {

@@ -2,37 +2,37 @@
   "pluginAlias": "HoymilesSolar",
   "pluginType": "platform",
   "singular": true,
-  "headerDisplay": "Łączy się z Hoymiles S-Miles Cloud i wystawia produkcję PV, sieć, obciążenie i baterię jako kafelki w Apple Home. Wykresy energii dostępne w aplikacji Eve.",
-  "footerDisplay": "Zostaw **Plant ID** puste, aby wykryć instalację automatycznie. Hasło podaj zwykłe — plugin sam je zahashuje.",
+  "headerDisplay": "Connects to the Hoymiles S-Miles Cloud and exposes PV production, grid, load and battery data as tiles in the Apple Home app. Energy graphs are available in the Eve app.",
+  "footerDisplay": "Leave **Plant ID** empty to auto-discover the plant. Enter your **plain** password — the plugin hashes it before sending.",
   "schema": {
     "type": "object",
     "properties": {
       "name": {
-        "title": "Nazwa platformy",
+        "title": "Platform name",
         "type": "string",
         "default": "Hoymiles",
         "required": true
       },
       "email": {
-        "title": "E-mail (S-Miles Cloud)",
+        "title": "Email (S-Miles Cloud)",
         "type": "string",
         "format": "email",
         "required": true
       },
       "password": {
-        "title": "Hasło (S-Miles Cloud)",
+        "title": "Password (S-Miles Cloud)",
         "type": "string",
         "required": true,
         "x-schema-form": { "type": "password" }
       },
       "plantId": {
-        "title": "Plant ID (opcjonalnie)",
+        "title": "Plant ID (optional)",
         "type": "string",
         "required": false,
-        "description": "Zostaw puste, aby wykryć pierwszą instalację przypisaną do konta."
+        "description": "Leave empty to auto-discover the first plant on the account."
       },
       "pollInterval": {
-        "title": "Częstotliwość odpytywania (s)",
+        "title": "Poll interval (seconds)",
         "type": "integer",
         "default": 60,
         "minimum": 15,
@@ -40,27 +40,27 @@
         "required": false
       },
       "batteryCapacityKwh": {
-        "title": "Pojemność baterii (kWh)",
+        "title": "Battery capacity (kWh)",
         "type": "number",
         "minimum": 0,
         "required": false,
-        "description": "Użyteczna pojemność magazynu w kWh. Podaj, aby zobaczyć dodatkowy kafelek „Bateria (energia)\" pokazujący zapas energii w kWh (SOC% × pojemność). Zostaw puste, aby go ukryć."
+        "description": "Usable storage capacity in kWh. Set this to add a \"Battery Energy\" tile showing stored energy in kWh (SoC% × capacity). Leave empty to hide it."
       },
       "enableEveHistory": {
-        "title": "Historia / wykresy w aplikacji Eve",
+        "title": "History / graphs in the Eve app",
         "type": "boolean",
         "default": true,
-        "description": "Wymaga zainstalowanego fakegato-history. Kafelki w Apple Home działają niezależnie od tej opcji."
+        "description": "Requires fakegato-history. Apple Home tiles work regardless of this option."
       },
       "groups": {
         "type": "object",
-        "title": "Które dane wystawić",
+        "title": "Data to expose",
         "properties": {
-          "pvPower": { "title": "Bieżąca produkcja PV", "type": "boolean", "default": true },
-          "loadPower": { "title": "Zużycie domu", "type": "boolean", "default": true },
-          "gridPower": { "title": "Sieć (pobór / oddawanie)", "type": "boolean", "default": true },
-          "battery": { "title": "Bateria (SOC, ładowanie/rozładowanie)", "type": "boolean", "default": true },
-          "dailyEnergy": { "title": "Dzienne sumy energii (kWh)", "type": "boolean", "default": true }
+          "pvPower": { "title": "Current PV production", "type": "boolean", "default": true },
+          "loadPower": { "title": "House load", "type": "boolean", "default": true },
+          "gridPower": { "title": "Grid (import / export)", "type": "boolean", "default": true },
+          "battery": { "title": "Battery (SoC, charge/discharge)", "type": "boolean", "default": true },
+          "dailyEnergy": { "title": "Daily energy totals (kWh)", "type": "boolean", "default": true }
         }
       }
     }
@@ -75,7 +75,7 @@
     "enableEveHistory",
     {
       "type": "fieldset",
-      "title": "Które dane wystawić jako kafelki",
+      "title": "Which data to expose as tiles",
       "expandable": true,
       "expanded": true,
       "items": [
