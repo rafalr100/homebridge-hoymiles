@@ -1,0 +1,90 @@
+{
+  "pluginAlias": "HoymilesSolar",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Łączy się z Hoymiles S-Miles Cloud i wystawia produkcję PV, sieć, obciążenie i baterię jako kafelki w Apple Home. Wykresy energii dostępne w aplikacji Eve.",
+  "footerDisplay": "Zostaw **Plant ID** puste, aby wykryć instalację automatycznie. Hasło podaj zwykłe — plugin sam je zahashuje.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Nazwa platformy",
+        "type": "string",
+        "default": "Hoymiles",
+        "required": true
+      },
+      "email": {
+        "title": "E-mail (S-Miles Cloud)",
+        "type": "string",
+        "format": "email",
+        "required": true
+      },
+      "password": {
+        "title": "Hasło (S-Miles Cloud)",
+        "type": "string",
+        "required": true,
+        "x-schema-form": { "type": "password" }
+      },
+      "plantId": {
+        "title": "Plant ID (opcjonalnie)",
+        "type": "string",
+        "required": false,
+        "description": "Zostaw puste, aby wykryć pierwszą instalację przypisaną do konta."
+      },
+      "pollInterval": {
+        "title": "Częstotliwość odpytywania (s)",
+        "type": "integer",
+        "default": 60,
+        "minimum": 15,
+        "maximum": 3600,
+        "required": false
+      },
+      "batteryCapacityKwh": {
+        "title": "Pojemność baterii (kWh)",
+        "type": "number",
+        "minimum": 0,
+        "required": false,
+        "description": "Użyteczna pojemność magazynu w kWh. Podaj, aby zobaczyć dodatkowy kafelek „Bateria (energia)\" pokazujący zapas energii w kWh (SOC% × pojemność). Zostaw puste, aby go ukryć."
+      },
+      "enableEveHistory": {
+        "title": "Historia / wykresy w aplikacji Eve",
+        "type": "boolean",
+        "default": true,
+        "description": "Wymaga zainstalowanego fakegato-history. Kafelki w Apple Home działają niezależnie od tej opcji."
+      },
+      "groups": {
+        "type": "object",
+        "title": "Które dane wystawić",
+        "properties": {
+          "pvPower": { "title": "Bieżąca produkcja PV", "type": "boolean", "default": true },
+          "loadPower": { "title": "Zużycie domu", "type": "boolean", "default": true },
+          "gridPower": { "title": "Sieć (pobór / oddawanie)", "type": "boolean", "default": true },
+          "battery": { "title": "Bateria (SOC, ładowanie/rozładowanie)", "type": "boolean", "default": true },
+          "dailyEnergy": { "title": "Dzienne sumy energii (kWh)", "type": "boolean", "default": true }
+        }
+      }
+    }
+  },
+  "layout": [
+    "name",
+    "email",
+    "password",
+    "plantId",
+    "pollInterval",
+    "batteryCapacityKwh",
+    "enableEveHistory",
+    {
+      "type": "fieldset",
+      "title": "Które dane wystawić jako kafelki",
+      "expandable": true,
+      "expanded": true,
+      "items": [
+        "groups.pvPower",
+        "groups.loadPower",
+        "groups.gridPower",
+        "groups.battery",
+        "groups.dailyEnergy"
+      ]
+    }
+  ]
+}

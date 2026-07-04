@@ -1,0 +1,7 @@
+src/
+tsconfig.json
+nodemon.json
+.gitignore
+.DS_Store
+*.log
+.env
